@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Byagari Sai Krishna, Python full-stack developer in Hyderabad. Explore Django applications, Agentic RAG, and human-reviewed LangGraph workflows.">
+<meta name="theme-color" content="#070f21">
+<title>Byagari Sai Krishna | Python Full-Stack Developer</title>
+<style>
+:root{color-scheme:dark;--bg:#070f21;--panel:#101d34;--text:#f0f6ff;--muted:#aebed7;--accent:#72eaff;--line:#2a3d5d;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:6rem}
+body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.65 system-ui,sans-serif}
+a{color:inherit;text-underline-offset:.3em}
+button{font:inherit}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+a,button,article,summary{transition:background-color .2s,border-color .2s,color .2s,transform .2s}
+.wrap{width:min(1160px,calc(100% - 64px));margin-inline:auto}
+.skip{position:fixed;top:.5rem;left:.5rem;z-index:20;background:var(--accent);color:#061229;padding:.5rem 1rem;transform:translateY(-150%)}
+.skip:focus{transform:none}
+.top{position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line);background:#070f21f2;backdrop-filter:blur(14px)}
+.bar{display:flex;align-items:center;justify-content:space-between;min-height:72px;gap:1rem}
+.brand{display:flex;align-items:center;gap:.75rem;text-decoration:none;font-weight:700;white-space:nowrap}
+.mark{display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--accent);border-radius:8px;color:var(--accent);font:700 .8rem var(--mono)}
+nav{display:flex;align-items:center;gap:clamp(.55rem,2.5vw,1.7rem)}
+nav a{font-size:.88rem;color:var(--muted);text-decoration:none}
+nav a{position:relative;padding:.35rem 0}
+nav a:hover,nav a[aria-current]{color:var(--accent)}
+nav a[aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:var(--accent)}
+nav a:hover::after{opacity:1}
+.menu{display:none}
+.hero{position:relative;isolation:isolate;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero::before{content:"";position:absolute;z-index:-1;inset:0;background:
+  radial-gradient(ellipse at 79% 32%,#153d7a95 0%,transparent 59%),
+  radial-gradient(ellipse at 100% 100%,#08798a33 0%,transparent 54%);pointer-events:none}
+.hero::after{content:"";position:absolute;z-index:-1;inset:0;background-image:
+  linear-gradient(#a3d3ff11 1px,transparent 1px),
+  linear-gradient(90deg,#a3d3ff11 1px,transparent 1px);
+  background-size:42px 42px;mask-image:radial-gradient(ellipse at 75% 48%,#000 10%,transparent 70%);pointer-events:none}
+.hero h1 span{color:#f0f6ff}
+.hero h1 strong{color:#79c9ff;font-weight:inherit}
+@supports (background-clip:text){.hero h1 strong{background:linear-gradient(95deg,#84a9ff,#79edff);background-clip:text;color:transparent}}
+@media(forced-colors:active){.hero h1 strong{background:none;color:CanvasText}}
+.hero-inner{display:grid;grid-template-columns:1.12fr .88fr;gap:clamp(2rem,7vw,7rem);align-items:center;min-height:570px;padding-block:clamp(3.5rem,8vw,7.5rem)}
+h1,h2,h3,p{margin:0 0 1rem}
+h1,h2{font-weight:780;letter-spacing:-.065em;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(3rem,7.3vw,6.5rem);margin-bottom:1.4rem}
+h1 span{display:block}
+h2{font-size:clamp(2.2rem,5vw,3.7rem)}
+h3{font-size:1.3rem;line-height:1.28}
+p{color:var(--muted)}
+.eyebrow{color:var(--accent);font:700 .76rem/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.lede{max-width:50ch;font-size:1.12rem}
+.actions{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1.55rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:43px;border:1px solid var(--line);border-radius:7px;padding:.5rem .9rem;font-size:.9rem;font-weight:700;text-decoration:none}
+.btn:hover{border-color:var(--accent);transform:translateY(-2px)}
+.primary{background:linear-gradient(105deg,#5197ff,#78e6ff);color:#06132c;border-color:#6fcaff;box-shadow:0 6px 24px #267cef33}.primary:hover{background:linear-gradient(105deg,#74b1ff,#a0f2ff)}
+.preview{margin:0;background:linear-gradient(155deg,#152a4a,#0b1529 76%);border:1px solid #365582;border-radius:14px;overflow:hidden;box-shadow:0 24px 70px #0005}
+.preview figcaption{display:flex;align-items:center;gap:.65rem;border-bottom:1px solid var(--line);padding:1rem 1.2rem;font-weight:650;font-size:.9rem}
+.file-icon{font:700 .65rem var(--mono);color:var(--accent);padding:.35rem .4rem;border:1px solid #426b9f;border-radius:5px;background:#17355b}
+.preview-body{padding:1.2rem;display:grid;gap:.85rem}
+.prompt,.reply{padding:.85rem 1rem;border-radius:8px;border:1px solid var(--line)}
+.prompt{background:#14294a;color:var(--text)}
+.reply{background:#0a1428}
+.reply p{margin:0;font-size:.92rem}
+.reply code{color:var(--accent)}
+.sample-source{font: .73rem var(--mono);color:var(--accent);display:block;margin-top:.65rem}
+.preview-body > small{color:var(--muted)}
+.band{padding-block:clamp(3.3rem,7vw,6rem);border-bottom:1px solid var(--line)}
+.section-head{max-width:66ch;margin-bottom:1.6rem}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.card{display:flex;flex-direction:column;min-width:0;padding:clamp(1.15rem,3vw,2rem);border:1px solid var(--line);border-radius:12px;background:linear-gradient(155deg,#13233f,var(--panel) 67%)}
+.card:hover{border-color:#4f9cfb;transform:translateY(-3px);box-shadow:0 10px 32px #03081880}
+.category{font:700 .72rem var(--mono);color:var(--accent);margin-bottom:.8rem}
+.tags{display:flex;gap:.4rem;flex-wrap:wrap;list-style:none;padding:0;margin:.2rem 0 1.1rem}
+.tags li{font: .75rem/1.35 var(--mono);padding:.36rem .52rem;border:1px solid #304a70;border-radius:5px;color:var(--text)}
+.card-links{margin-top:auto;display:flex;gap:.85rem;flex-wrap:wrap}
+.card-links a,.workflow-link{font-size:.88rem;font-weight:700;color:var(--accent)}
+.details-grid{display:grid;gap:.75rem}
+details{border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+details[open]{border-color:#497bc5}
+summary{padding:1rem 1.2rem;cursor:pointer;font-weight:700}
+summary:hover{color:var(--accent)}
+details > div{padding:0 1.2rem 1.15rem}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.35rem;list-style:none;padding:0;margin:.35rem 0 .85rem}
+.flow li{position:relative;padding:.7rem;border:1px solid #365886;border-radius:7px;color:var(--text);background:#122446;font-weight:650;font-size:.87rem}
+.flow li:not(:last-child)::after{content:"→";position:absolute;top:50%;left:calc(100% + .35rem);transform:translateY(-50%);color:var(--accent)}
+.flow-note{font-size:.91rem;margin-bottom:0}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.skill h3{font-size:1rem;margin:.4rem 0}
+.resume-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,5vw,4rem);align-items:start}
+.resume-overview p{max-width:43ch}
+.resume-credentials{border:1px solid var(--line);border-radius:12px;background:linear-gradient(155deg,#13233f,var(--panel) 76%);padding-inline:clamp(1rem,3vw,1.7rem)}
+.credential{padding-block:1.15rem}
+.credential+.credential{border-top:1px solid var(--line)}
+.credential h3{margin-bottom:.35rem}
+.credential p{margin-bottom:.25rem}
+.credential .credential-label{color:var(--accent);font:700 .74rem/1.5 var(--mono);margin-bottom:.45rem}
+.credential .credential-meta{font-size:.86rem}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:680px){.resume-grid{grid-template-columns:1fr}}
+footer{padding-block:1.1rem;color:var(--muted);font-size:.85rem}
+.reveal-ready .reveal{opacity:0;transform:translateY(14px);transition:opacity .4s ease,transform .4s ease}
+.reveal-ready .reveal.visible,.reveal-ready .reveal:focus-within{opacity:1;transform:none}
+@media(max-width:850px){.hero-inner{gap:2rem;grid-template-columns:1fr .9fr;min-height:0}.wrap{width:calc(100% - 40px)}}
+@media(max-width:680px){
+.hero-inner,.grid,.about-grid{grid-template-columns:1fr}
+.bar{flex-wrap:wrap;min-height:60px;padding-block:.55rem}
+nav{flex-wrap:wrap;gap:.35rem 1rem}
+.js .menu{display:block;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:.4rem .65rem}
+.js nav{display:none;flex-basis:100%;padding:.35rem 0}
+.js nav.open{display:flex}
+.flow{grid-template-columns:1fr;gap:1.05rem}
+.flow li:not(:last-child)::after{content:"↓";top:100%;left:1rem;transform:none;line-height:1}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}.reveal-ready .reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main-content">Skip to content</a>
+<header class="top">
+<div class="wrap bar">
+<a class="brand" href="#home"><span class="mark" aria-hidden="true">SK</span>Sai Krishna</a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" aria-label="Main navigation">
+<a href="#home" aria-current="location">Home</a><a href="#projects">Projects</a><a href="#workflows">Workflows</a><a href="#about">About</a><a href="#resume">Resume</a><a href="#contact">Contact</a>
+</nav>
+</div>
+</header>
+<main id="main-content">
+<section id="home" class="hero" aria-labelledby="name">
+<div class="wrap hero-inner">
+<div>
+<p class="eyebrow">Python Full-Stack Developer · Hyderabad</p>
+<h1 id="name"><span>Byagari</span><strong>Sai Krishna</strong></h1>
+<p class="lede">I build Django web applications and GenAI tools that help people search documents, draft content, and work through reviews.</p>
+<div class="actions"><a class="btn primary" href="#projects">Explore projects <span aria-hidden="true">&nbsp;↓</span></a><a class="btn" href="https://github.com/saikrishna-dev02">GitHub </a></div>
+</div>
+<figure class="preview">
+<figcaption><span class="file-icon" aria-hidden="true">PDF</span>PDF Research Assistant</figcaption>
+<div class="preview-body">
+<small>Example question</small>
+<div class="prompt">How do I write a CSV file in Python?</div>
+<div class="reply"><p>Open the file in write mode with <code>newline=""</code>, then use <code>csv.writer</code> and <code>writerow()</code>.</p><span class="sample-source">python-csv-sample.pdf · Page 1</span></div>
+<a class="workflow-link" href="#rag-flow">Explore the retrieval workflow →</a>
+</div>
+</figure>
+</div>
+</section>
+
+<section id="projects" class="band" aria-labelledby="projects-title">
+<div class="wrap">
+<div class="section-head"><h2 id="projects-title">Selected projects</h2></div>
+<div class="grid">
+<article class="card reveal">
+<p class="category">DOCUMENT Q&amp;A</p>
+<h3>Multi-PDF Agentic RAG Chatbot</h3>
+<p>Upload PDFs or load a sample and ask a question. A Gemini agent searches for relevant passages, cites file names and pages, and uses conversation history to answer follow-ups.</p>
+<ul class="tags" aria-label="Chatbot tech stack"><li>Python</li><li>Streamlit</li><li>LangChain</li><li>LangGraph</li><li>Gemini</li><li>Embeddings</li><li>Vector Search</li><li>pypdf</li></ul>
+<div class="card-links"><a href="https://github.com/saikrishna-dev02/multi-pdf-agentic-rag">GitHub source</a><a href="#rag-flow">Workflow ↓</a></div>
+</article>
+<article class="card reveal">
+<p class="category">HUMAN REVIEW</p>
+<h3>Multi-Agent Blog Generator</h3>
+<p>A LangGraph workflow creates a research outline, drafts the post, and edits the final article. Reviewers can request revisions before approving the outline or draft.</p>
+<ul class="tags" aria-label="Blog generator tech stack"><li>Python</li><li>Streamlit</li><li>LangGraph</li><li>LangChain</li><li>Gemini</li><li>Pydantic</li><li>Human-in-the-Loop</li></ul>
+<div class="card-links"><a href="https://github.com/saikrishna-dev02/multi-agent-blog-generator">GitHub source</a><a href="#blog-flow">Workflow ↓</a></div>
+</article>
+<article class="card reveal">
+<p class="category">FULL-STACK APPLICATION</p>
+<h3>Digital Cryptocurrency Trading and Management System</h3>
+<p>A Django application for viewing market prices and simulating cryptocurrency trades. It includes registration, admin review of KYC submissions, wallet management, and transaction history.</p>
+<ul class="tags" aria-label="Trading system tech stack"><li>Python</li><li>Django</li><li>MySQL</li><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Market Data API</li></ul>
+<div class="card-links"><a href="https://github.com/saikrishna-dev02/Digital_Crypto_System">GitHub source</a><a href="#trade-flow">Workflow ↓</a></div>
+</article>
+<article class="card reveal">
+<p class="category">FRONTEND APPLICATION</p>
+<h3>Lumen Ecommerce</h3>
+<p>A responsive storefront with product search, category filters, and a shopping cart that keeps items and quantities after a page refresh.</p>
+<ul class="tags" aria-label="Lumen tech stack"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>localStorage</li><li>Vercel</li></ul>
+<div class="card-links"><a href="https://github.com/saikrishna-dev02/lumen-ecommerce-project">GitHub source</a><a href="#store-flow">Workflow ↓</a></div>
+</article>
+</div>
+</div>
+</section>
+
+<section id="workflows" class="band" aria-labelledby="workflows-title">
+<div class="wrap">
+<div class="section-head"><h2 id="workflows-title">How the projects work</h2><p>Expand a workflow to follow the main steps.</p></div>
+<div class="details-grid">
+<details id="rag-flow" open>
+<summary>Agentic RAG · PDF retrieval and answering</summary>
+<div><ol class="flow"><li>Upload and index PDFs</li><li>Ask a question</li><li>Agent can call vector search</li><li>Answer with file and page</li></ol><p class="flow-note">During indexing, the app splits pages into chunks and embeds them. The agent can retrieve matching passages and use LangGraph memory for follow-up questions.</p></div>
+</details>
+<details id="blog-flow" open>
+<summary>Blog Generator · LangGraph review and revision</summary>
+<div><ol class="flow"><li>Generate research outline</li><li>Review outline</li><li>Write and review draft</li><li>Edit and export Markdown</li></ol><p class="flow-note">Outline feedback returns the graph to research. Draft feedback returns it to writing, up to three draft revisions. Review checkpoints pause the graph until the user responds.</p></div>
+</details>
+<details id="trade-flow">
+<summary>Trading System · Account review and simulated trades</summary>
+<div><ol class="flow"><li>Register and submit KYC</li><li>Admin reviews submission</li><li>View prices and simulate a trade</li><li>Track wallet and transactions</li></ol></div>
+</details>
+<details id="store-flow">
+<summary>Lumen Ecommerce · Search and persistent cart</summary>
+<div><ol class="flow"><li>Browse and filter products</li><li>Add items to cart</li><li>Change quantities</li><li>Restore cart after refresh</li></ol></div>
+</details>
+</div>
+</div>
+</section>
+
+<section id="about" class="band" aria-labelledby="about-title">
+<div class="wrap about-grid">
+<div><h2 id="about-title">About me</h2><p>I earned my MCA from Osmania University PG College, Secunderabad, and completed Python Full Stack Development training at Qspiders. My projects cover Django and SQL applications, API integration, document retrieval, and human review in AI workflows.</p></div>
+<div class="skill"><h3>Web development</h3><ul class="tags"><li>Python</li><li>Django</li><li>SQL</li><li>MySQL</li><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Git</li><li>GitHub</li></ul><h3>GenAI development</h3><ul class="tags"><li>Streamlit</li><li>LangChain</li><li>LangGraph</li><li>Gemini</li><li>RAG</li><li>Tool Calling</li><li>Vector Search</li></ul></div>
+</div>
+</section>
+
+<section id="resume" class="band" aria-labelledby="resume-title">
+<div class="wrap resume-grid">
+<div class="resume-overview">
+<h2 id="resume-title">Resume</h2>
+<p>Python full-stack developer with an MCA and hands-on projects in Django, document retrieval, and human-reviewed AI workflows.</p>
+<div class="actions">
+<a class="btn primary" href="resume.pdf" target="_blank" rel="noopener">Open resume PDF <span class="sr-only">(new tab)</span></a>
+<a class="btn" href="resume.pdf" download="Byagari-Sai-Krishna-Resume.pdf">Download PDF</a>
+</div>
+</div>
+<div class="resume-credentials">
+<div class="credential">
+<p class="credential-label">Education</p>
+<h3>Master of Computer Applications</h3>
+<p>Osmania University PG College, Secunderabad</p>
+<p class="credential-meta">2024–2026 · CGPA 8.4</p>
+</div>
+<div class="credential">
+<p class="credential-label">Certification</p>
+<h3>Python Full Stack Development</h3>
+<p>Qspiders Institute · Hyderabad</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="contact" class="band" aria-labelledby="contact-title">
+<div class="wrap"><h2 id="contact-title">Get in touch</h2><p>I’m open to entry-level Python and full-stack developer roles.</p><div class="actions"><a class="btn primary" href="mailto:krishnaroy0354@gmail.com">Email me</a><a class="btn" href="https://www.linkedin.com/in/saikrishna-dev07">LinkedIn</a><a class="btn" href="#resume">View resume</a></div></div>
+</section>
+</main>
+<footer><div class="wrap">Byagari Sai Krishna · Hyderabad, India</div></footer>
+<script>
+document.documentElement.classList.add('js');
+
+const menu = document.querySelector('.menu');
+const nav = document.querySelector('#site-nav');
+const links = [...nav.querySelectorAll('a')];
+const sections = links.map(link => document.querySelector(link.hash));
+const header = document.querySelector('.top');
+
+function setMenu(open) {
+  menu.setAttribute('aria-expanded', String(open));
+  nav.classList.toggle('open', open);
+}
+menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
+nav.addEventListener('click', event => {
+  if (event.target.closest('a')) setMenu(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+    setMenu(false);
+    menu.focus();
+  }
+});
+
+function openWorkflow(hash) {
+  const panel = hash && document.getElementById(hash.slice(1));
+  if (panel instanceof HTMLDetailsElement) panel.open = true;
+}
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (link) openWorkflow(link.hash);
+});
+window.addEventListener('hashchange', () => openWorkflow(location.hash));
+openWorkflow(location.hash);
+
+function updateNavigation() {
+  const threshold = header.getBoundingClientRect().bottom + 110;
+  let active = sections[0];
+  for (const section of sections) {
+    if (section.getBoundingClientRect().top <= threshold) active = section;
+  }
+  const atBottom = Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight - 2;
+  if (atBottom && scrollY > 0) active = sections.at(-1);
+  for (const link of links) {
+    if (link.hash === '#' + active.id) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
+}
+window.addEventListener('scroll', updateNavigation, {passive:true});
+window.addEventListener('resize', updateNavigation);
+updateNavigation();
+
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const cards = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    }
+  }, {threshold:0.12});
+  document.documentElement.classList.add('reveal-ready');
+  cards.forEach(card => observer.observe(card));
+}
+</script>
+</body>
+</html>
